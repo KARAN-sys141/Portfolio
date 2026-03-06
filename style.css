@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    .glass {
+        @apply bg-white/5 backdrop-blur-md border border-white/10 transition-all duration-500 ease-out;
+    }
+
+    .glass:hover {
+        @apply -translate-y-2 scale-[1.02] shadow-[0_20px_40px_-10px_#c084fc26] border-primary/30;
+    }
+
+    .glass-hover {
+        @apply hover:border-primary/30 hover:shadow-[0_0_15px_#c084fc15] hover:-translate-y-2 transition-all duration-500 ease-out;
+    }
+
+    .text-gradient {
+        @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+    }
+
+    .bg-gradient-radial {
+        background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
+    }
+
+    .bg-glow {
+        position: relative;
+    }
+
+    .bg-glow::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        background: linear-gradient(to right, theme('colors.primary'), theme('colors.secondary'));
+        border-radius: inherit;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .bg-glow:hover::before {
+        opacity: 0.1;
+        filter: blur(25px);
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-gray-300 font-sans antialiased overflow-x-hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-display text-white;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: theme('colors.background');
+}
+
+::-webkit-scrollbar-thumb {
+    background: theme('colors.surface');
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: theme('colors.secondary');
+}
+
+/* Loading Overlay Animations */
+#loading-screen {
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+}
+
+#loading-screen.hidden-loading {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    position: relative;
+}
+
+.loader-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: theme('colors.primary');
+    border-bottom-color: theme('colors.accent');
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animation utilities for scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+/* Typing cursor animation */
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background-color: theme('colors.primary');
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
